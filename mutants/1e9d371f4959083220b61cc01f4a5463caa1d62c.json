@@ -1,0 +1,735 @@
+{
+  "format": "corral-mutants-2",
+  "files": {
+    "src/click/core.py": {
+      "parent_sha256": "cdc88068e0a2f3bf0d6699baf17706a7b77aa83099fd9c306a111814e88f01fd",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 2883,
+            "End": 2883
+          },
+          "search": "        return None if value is UNSET else value",
+          "replace": "        return value"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 815,
+            "End": 818
+          },
+          "search": "        value = self.default_map[name]\n\n        if call and callable(value):\n            return value()",
+          "replace": "        value = self.default_map[name]\n\n        if not call and callable(value):\n            return value()"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 3680,
+            "End": 3682
+          },
+          "search": "        if self.flag_value is UNSET:\n            return True if self.is_flag else None\n        return self.flag_value",
+          "replace": "        if self.flag_value is UNSET:\n            return True if self.is_flag else UNSET\n        return self.flag_value"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 1581,
+            "End": 1581
+          },
+          "search": "                return tables.secondary_opts.get(name) is not opt",
+          "replace": "                return tables.secondary_opts.get(name) is opt"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 1752,
+            "End": 1754
+          },
+          "search": "                    values[looking_opt.name].append(\n                        (token, *reversed(tokens[-need_n:]))\n                    )",
+          "replace": "                    values[looking_opt.name].append(\n                        (token, *tokens[-need_n:])\n                    )"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 911,
+            "End": 913
+          },
+          "search": "                    if default_value is UNSET:\n                        default_value = None\n                    kwargs[param.name] = param.type_cast_value(ctx, default_value)",
+          "replace": "                    if default_value is UNSET:\n                        kwargs[param.name] = default_value\n                        continue\n                    kwargs[param.name] = param.type_cast_value(ctx, default_value)"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 913,
+            "End": 913
+          },
+          "search": "                    kwargs[param.name] = param.type_cast_value(ctx, default_value)",
+          "replace": "                    kwargs[param.name] = default_value"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 905,
+            "End": 905
+          },
+          "search": "                if param.name not in kwargs and param.expose_value:",
+          "replace": "                if param.expose_value:"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 815,
+            "End": 820
+          },
+          "search": "        value = self.default_map[name]\n\n        if call and callable(value):\n            return value()\n\n        return value",
+          "replace": "        value = self.default_map[name]\n\n        if call and callable(value):\n            return value\n\n        return value"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 3360,
+            "End": 3360
+          },
+          "search": "        return self._handle_parse_result(ctx, opts, args)",
+          "replace": "        if self.name in opts and self.envvar:\n            opts = {k: v for k, v in opts.items() if k != self.name}\n        return self._handle_parse_result(ctx, opts, args)"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 1860,
+            "End": 1861
+          },
+          "search": "        if self.callback is not None:\n            return ctx.invoke(self.callback, **ctx.params)",
+          "replace": "        if self.callback is not None:\n            return ctx.invoke(\n                self.callback,\n                **{k: (UNSET if v is None else v) for k, v in ctx.params.items()},\n            )"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 4132,
+            "End": 4134
+          },
+          "search": "            default=self._hide_unset(default),\n            type=self.type,\n            hide_input=self.hide_input,",
+          "replace": "            default=default,\n            type=self.type,\n            hide_input=self.hide_input,"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 4137,
+            "End": 4137
+          },
+          "search": "            value_proc=lambda x: self.process_value(ctx, x),",
+          "replace": "            value_proc=lambda x: x,"
+        },
+        {
+          "id": "s2/m4",
+          "span": {
+            "Start": 513,
+            "End": 514
+          },
+          "search": "        else:\n            auto_envvar_prefix = auto_envvar_prefix.upper()",
+          "replace": "        else:\n            auto_envvar_prefix = auto_envvar_prefix.lower()"
+        },
+        {
+          "id": "s2/m5",
+          "span": {
+            "Start": 3741,
+            "End": 3742
+          },
+          "search": "        if flag_value is UNSET or isinstance(flag_value, bool):\n            return types.BoolParamType()",
+          "replace": "        if flag_value is UNSET or isinstance(flag_value, bool):\n            return types.StringParamType()"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 3108,
+            "End": 3110
+          },
+          "search": "        if value is UNSET:\n            envvar_value = self.value_from_envvar(ctx)\n            if envvar_value is not None:",
+          "replace": "        if True:\n            envvar_value = self.value_from_envvar(ctx)\n            if envvar_value is not None:"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 3114,
+            "End": 3115
+          },
+          "search": "        if value is UNSET:\n            default_map_value = ctx.lookup_default(self.name)",
+          "replace": "        if value is UNSET or source is ParameterSource.ENVIRONMENT:\n            default_map_value = ctx.lookup_default(self.name)"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 3122,
+            "End": 3123
+          },
+          "search": "                if isinstance(value, str) and self.nargs != 1:\n                    value = self.type.split_envvar_value(value)",
+          "replace": "                if isinstance(value, str) and self.nargs == 1:\n                    value = self.type.split_envvar_value(value)"
+        },
+        {
+          "id": "s3/m4",
+          "span": {
+            "Start": 3651,
+            "End": 3652
+          },
+          "search": "        if count and self.default is UNSET:\n            self.default = 0",
+          "replace": "        if count and self.default is not UNSET:\n            self.default = 0"
+        },
+        {
+          "id": "s3/m5",
+          "span": {
+            "Start": 2905,
+            "End": 2906
+          },
+          "search": "            \"multiple\": self.multiple,\n            \"default\": self._hide_unset(self.default),",
+          "replace": "            \"multiple\": self.multiple,\n            \"default\": self.default,"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 1432,
+            "End": 1434
+          },
+          "search": "        for name, value in ctx.params.items():\n            if value is UNSET:\n                ctx.params[name] = None",
+          "replace": "        for name, value in ctx.params.items():\n            if value is None:\n                ctx.params[name] = UNSET"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 3054,
+            "End": 3057
+          },
+          "search": "        value = ctx.lookup_default(self.name, call=False)\n\n        if value is None and not ctx._default_map_has(self.name):\n            value = self.default",
+          "replace": "        value = self.default\n\n        if value is None and not ctx._default_map_has(self.name):\n            value = ctx.lookup_default(self.name, call=False)"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 786,
+            "End": 788
+          },
+          "search": "            and name in self.default_map\n            and self.default_map[name] is not UNSET\n        )",
+          "replace": "            and name in self.default_map\n        )"
+        },
+        {
+          "id": "s4/m4",
+          "span": {
+            "Start": 3184,
+            "End": 3187
+          },
+          "search": "        if self.multiple:\n            return tuple(convert(x) for x in check_iter(value))\n\n        return convert(value)",
+          "replace": "        if self.multiple:\n            return tuple(check_iter(value))\n\n        return convert(value)"
+        },
+        {
+          "id": "s4/m5",
+          "span": {
+            "Start": 1417,
+            "End": 1419
+          },
+          "search": "        opts = {\n            param.name: v if param.multiple else v[-1]\n            for param in params",
+          "replace": "        opts = {\n            param.name: v if param.multiple else v[0]\n            for param in params"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 3056,
+            "End": 3057
+          },
+          "search": "        if value is None and not ctx._default_map_has(self.name):\n            value = self.default",
+          "replace": "        if value is None or ctx._default_map_has(self.name):\n            value = self.default"
+        },
+        {
+          "id": "s5/m2",
+          "span": {
+            "Start": 3303,
+            "End": 3304
+          },
+          "search": "            for envvar in self.envvar:\n                rv = os.environ.get(envvar)",
+          "replace": "            for envvar in reversed(list(self.envvar)):\n                rv = os.environ.get(envvar)"
+        },
+        {
+          "id": "s5/m3",
+          "span": {
+            "Start": 4203,
+            "End": 4204
+          },
+          "search": "        value_depth = (self.nargs != 1) + bool(self.multiple)\n        if value_depth \u003e 0:",
+          "replace": "        value_depth = (self.nargs != 1) + bool(self.multiple)\n        if value_depth \u003e 1:"
+        },
+        {
+          "id": "s5/m4",
+          "span": {
+            "Start": 3852,
+            "End": 3854
+          },
+          "search": "        if value is raw and call and callable(value):\n            value = value()\n        return value",
+          "replace": "        if value is raw and not call and callable(value):\n            value = value()\n        return value"
+        },
+        {
+          "id": "s5/m5",
+          "span": {
+            "Start": 4200,
+            "End": 4200
+          },
+          "search": "            return self.flag_value if parsed else False",
+          "replace": "            return self.flag_value if parsed is not None else False"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 911,
+            "End": 913
+          },
+          "search": "                    if default_value is UNSET:\n                        default_value = None\n                    kwargs[param.name] = param.type_cast_value(ctx, default_value)",
+          "replace": "                    kwargs[param.name] = param.type_cast_value(ctx, default_value)"
+        },
+        {
+          "id": "s6/m2",
+          "span": {
+            "Start": 3425,
+            "End": 3425
+          },
+          "search": "        more_explicit = existing_source is not None and source \u003c existing_source",
+          "replace": "        more_explicit = existing_source is not None and source \u003e existing_source"
+        },
+        {
+          "id": "s6/m3",
+          "span": {
+            "Start": 3412,
+            "End": 3414
+          },
+          "search": "            try:\n                value = self.process_value(ctx, value)\n            except Exception:",
+          "replace": "            try:\n                if source != ParameterSource.DEFAULT:\n                    value = self.process_value(ctx, value)\n            except Exception:"
+        },
+        {
+          "id": "s6/m4",
+          "span": {
+            "Start": 4272,
+            "End": 4278
+          },
+          "search": "        if self.is_flag and not self.required and self.is_bool_flag and value is UNSET:\n            value = False\n\n            if self.callback is not None:\n                value = self.callback(ctx, self, value)\n\n            return value",
+          "replace": "        if self.is_flag and not self.required and self.is_bool_flag and value is UNSET:\n            if self.callback is not None:\n                value = self.callback(ctx, self, value)\n\n            return value"
+        },
+        {
+          "id": "s6/m5",
+          "span": {
+            "Start": 937,
+            "End": 939
+          },
+          "search": "        for param in self.params:\n            if param not in kwargs:\n                kwargs[param] = self.params[param]",
+          "replace": "        for param in self.params:\n            kwargs[param] = self.params[param]"
+        },
+        {
+          "id": "s7/m1",
+          "span": {
+            "Start": 911,
+            "End": 913
+          },
+          "search": "                    if default_value is UNSET:\n                        default_value = None\n                    kwargs[param.name] = param.type_cast_value(ctx, default_value)",
+          "replace": "                    kwargs[param.name] = default_value"
+        },
+        {
+          "id": "s7/m2",
+          "span": {
+            "Start": 3225,
+            "End": 3229
+          },
+          "search": "        if value is UNSET:\n            if self.multiple or self.nargs == -1:\n                value = ()\n        else:\n            value = self.type_cast_value(ctx, value)",
+          "replace": "        if value is UNSET:\n            if self.multiple or self.nargs == -1:\n                value = ()"
+        },
+        {
+          "id": "s7/m3",
+          "span": {
+            "Start": 3235,
+            "End": 3238
+          },
+          "search": "            # Legacy case: UNSET is not exposed directly to the callback, but converted\n            # to None.\n            if value is UNSET:\n                value = None",
+          "replace": "            # Legacy case: UNSET is not exposed directly to the callback, but converted\n            # to None.\n            if value is None:\n                value = UNSET"
+        },
+        {
+          "id": "s7/m4",
+          "span": {
+            "Start": 4258,
+            "End": 4260
+          },
+          "search": "        elif (\n            (value is UNSET or source \u003e= ParameterSource.DEFAULT_MAP)\n            and self.prompt is not None",
+          "replace": "        elif (\n            (value is UNSET or source \u003e= ParameterSource.ENVIRONMENT)\n            and self.prompt is not None"
+        },
+        {
+          "id": "s7/m5",
+          "span": {
+            "Start": 817,
+            "End": 820
+          },
+          "search": "        if call and callable(value):\n            return value()\n\n        return value",
+          "replace": "        if callable(value):\n            return value\n\n        return value"
+        }
+      ]
+    },
+    "src/click/types.py": {
+      "parent_sha256": "896fe567765a5e978ee0930513049c8b6d008b67a87ac0e53f656f8b560ed434",
+      "mutants": [
+        {
+          "id": "s0/m1",
+          "span": {
+            "Start": 1150,
+            "End": 1151
+          },
+          "search": "                if not self.exists:\n                    return self.coerce_path_result(rv)",
+          "replace": "                if self.exists:\n                    return self.coerce_path_result(rv)"
+        },
+        {
+          "id": "s0/m2",
+          "span": {
+            "Start": 1160,
+            "End": 1160
+          },
+          "search": "            if not self.file_okay and stat.S_ISREG(st.st_mode):",
+          "replace": "            if self.file_okay and stat.S_ISREG(st.st_mode):"
+        },
+        {
+          "id": "s0/m3",
+          "span": {
+            "Start": 1168,
+            "End": 1168
+          },
+          "search": "            if not self.dir_okay and stat.S_ISDIR(st.st_mode):",
+          "replace": "            if not self.dir_okay and stat.S_ISREG(st.st_mode):"
+        },
+        {
+          "id": "s0/m4",
+          "span": {
+            "Start": 1177,
+            "End": 1177
+          },
+          "search": "            if self.readable and not os.access(rv, os.R_OK):",
+          "replace": "            if self.readable and not os.access(rv, os.F_OK):"
+        },
+        {
+          "id": "s0/m5",
+          "span": {
+            "Start": 1186,
+            "End": 1186
+          },
+          "search": "            if self.writable and not os.access(rv, os.W_OK):",
+          "replace": "            if self.writable and not os.access(rv, os.R_OK):"
+        },
+        {
+          "id": "s1/m1",
+          "span": {
+            "Start": 659,
+            "End": 659
+          },
+          "search": "        if lt_min or gt_max:",
+          "replace": "        if lt_min and gt_max:"
+        },
+        {
+          "id": "s1/m2",
+          "span": {
+            "Start": 649,
+            "End": 649
+          },
+          "search": "            operator.ge if self.max_open else operator.gt",
+          "replace": "            operator.gt if self.max_open else operator.gt"
+        },
+        {
+          "id": "s1/m3",
+          "span": {
+            "Start": 1266,
+            "End": 1266
+          },
+          "search": "        if len_value != len_type:",
+          "replace": "        if len_value \u003c len_type:"
+        },
+        {
+          "id": "s1/m4",
+          "span": {
+            "Start": 1278,
+            "End": 1278
+          },
+          "search": "            ty(x, param, ctx) for ty, x in zip(self.types, value, strict=False)",
+          "replace": "            x for ty, x in zip(self.types, value, strict=False)"
+        },
+        {
+          "id": "s1/m5",
+          "span": {
+            "Start": 839,
+            "End": 839
+          },
+          "search": "        return BoolParamType.bool_states.get(value.strip().lower())",
+          "replace": "        return BoolParamType.bool_states.get(value.strip().lower(), False)"
+        },
+        {
+          "id": "s2/m1",
+          "span": {
+            "Start": 453,
+            "End": 458
+          },
+          "search": "        except StopIteration:\n            self.fail(\n                self.get_invalid_choice_message(value=value, ctx=ctx),\n                param=param,\n                ctx=ctx,\n            )",
+          "replace": "        except StopIteration:\n            return value"
+        },
+        {
+          "id": "s2/m2",
+          "span": {
+            "Start": 451,
+            "End": 451
+          },
+          "search": "                if normalized == normed_value",
+          "replace": "                if normalized != normed_value"
+        },
+        {
+          "id": "s2/m3",
+          "span": {
+            "Start": 584,
+            "End": 585
+          },
+          "search": "            return self._number_class(value)\n        except ValueError:",
+          "replace": "            return self._number_class(value)\n        except ValueError:\n            return value"
+        },
+        {
+          "id": "s2/m4",
+          "span": {
+            "Start": 544,
+            "End": 546
+          },
+          "search": "            return datetime.strptime(value, format)\n        except ValueError:\n            return None",
+          "replace": "            return datetime.strptime(value, format)\n        except ValueError:\n            return datetime.min"
+        },
+        {
+          "id": "s2/m5",
+          "span": {
+            "Start": 1346,
+            "End": 1347
+          },
+          "search": "    if guessed is int:\n        return INT",
+          "replace": "    if guessed is int:\n        return STRING"
+        },
+        {
+          "id": "s3/m1",
+          "span": {
+            "Start": 560,
+            "End": 560
+          },
+          "search": "        formats_str = \", \".join(map(repr, self.formats))",
+          "replace": "        return value  # type: ignore[no-any-return]\n        formats_str = \", \".join(map(repr, self.formats))"
+        },
+        {
+          "id": "s3/m2",
+          "span": {
+            "Start": 551,
+            "End": 554
+          },
+          "search": "        if isinstance(value, datetime):\n            return value\n\n        for format in self.formats:",
+          "replace": "        if not isinstance(value, str):\n            return value\n\n        for format in self.formats:"
+        },
+        {
+          "id": "s3/m3",
+          "span": {
+            "Start": 993,
+            "End": 998
+          },
+          "search": "        except OSError as e:\n            self.fail(\n                f\"'{format_filename(value)}': {e.strerror}\",\n                param,\n                ctx,\n            )",
+          "replace": "        except OSError as e:\n            return t.cast(\"t.IO[t.Any]\", value)"
+        },
+        {
+          "id": "s3/m4",
+          "span": {
+            "Start": 961,
+            "End": 965
+          },
+          "search": "        if _is_file_like(value):\n            return value\n\n        try:\n            lazy = self.resolve_lazy_flag(value)",
+          "replace": "        if _is_file_like(value) or isinstance(value, str):\n            return value\n\n        try:\n            lazy = self.resolve_lazy_flag(value)"
+        },
+        {
+          "id": "s3/m5",
+          "span": {
+            "Start": 781,
+            "End": 784
+          },
+          "search": "        if not open:\n            return bound\n\n        # Could use math.nextafter here, but clamping an",
+          "replace": "        if not open:\n            return bound - dir\n\n        # Could use math.nextafter here, but clamping an"
+        },
+        {
+          "id": "s4/m1",
+          "span": {
+            "Start": 870,
+            "End": 875
+          },
+          "search": "        try:\n            return uuid.UUID(value)\n        except ValueError:\n            self.fail(\n                _(\"{value!r} is not a valid UUID.\").format(value=value), param, ctx\n            )",
+          "replace": "        try:\n            return uuid.UUID(value)\n        except ValueError:\n            return value  # type: ignore[return-value]"
+        },
+        {
+          "id": "s4/m2",
+          "span": {
+            "Start": 865,
+            "End": 868
+          },
+          "search": "        if isinstance(value, uuid.UUID):\n            return value\n\n        value = value.strip()",
+          "replace": "        if isinstance(value, uuid.UUID) or not value.strip():\n            return value  # type: ignore[return-value]\n\n        value = value.strip()"
+        },
+        {
+          "id": "s4/m3",
+          "span": {
+            "Start": 733,
+            "End": 736
+          },
+          "search": "        if not open:\n            return bound\n\n        return bound + dir",
+          "replace": "        if not open:\n            return bound\n\n        return bound - dir"
+        },
+        {
+          "id": "s4/m4",
+          "span": {
+            "Start": 732,
+            "End": 734
+          },
+          "search": "    def _clamp(self, bound: int, dir: t.Literal[1, -1], open: bool) -\u003e int:\n        if not open:\n            return bound",
+          "replace": "    def _clamp(self, bound: int, dir: t.Literal[1, -1], open: bool) -\u003e int:\n        if open:\n            return bound"
+        },
+        {
+          "id": "s4/m5",
+          "span": {
+            "Start": 951,
+            "End": 953
+          },
+          "search": "        elif \"w\" in self.mode:\n            return True\n        return False",
+          "replace": "        elif \"w\" in self.mode:\n            return True\n        return True"
+        },
+        {
+          "id": "s5/m1",
+          "span": {
+            "Start": 844,
+            "End": 845
+          },
+          "search": "        normalized = self.str_to_bool(value)\n        if normalized is None:",
+          "replace": "        normalized = self.str_to_bool(value)\n        if normalized is None and not isinstance(value, str):"
+        },
+        {
+          "id": "s5/m2",
+          "span": {
+            "Start": 621,
+            "End": 623
+          },
+          "search": "        self.min = min\n        self.max = max\n        self.min_open = min_open",
+          "replace": "        self.min = None\n        self.max = max\n        self.min_open = min_open"
+        },
+        {
+          "id": "s5/m3",
+          "span": {
+            "Start": 165,
+            "End": 167
+          },
+          "search": "        if value is not None:\n            return self.convert(value, param, ctx)\n        return None",
+          "replace": "        if value is not None:\n            return value\n        return None"
+        },
+        {
+          "id": "s5/m4",
+          "span": {
+            "Start": 311,
+            "End": 312
+          },
+          "search": "                else:\n                    return value.decode(\"utf-8\", \"replace\")",
+          "replace": "                else:\n                    return value"
+        },
+        {
+          "id": "s5/m5",
+          "span": {
+            "Start": 310,
+            "End": 313
+          },
+          "search": "                        return value.decode(\"utf-8\", \"replace\")\n                else:\n                    return value.decode(\"utf-8\", \"replace\")\n        return str(value)",
+          "replace": "                        return value.decode(\"utf-8\", \"replace\")\n                else:\n                    return value.decode(\"utf-8\", \"replace\")\n        return value"
+        },
+        {
+          "id": "s6/m1",
+          "span": {
+            "Start": 164,
+            "End": 167
+          },
+          "search": "    ) -\u003e _ValueT_co | None:\n        if value is not None:\n            return self.convert(value, param, ctx)\n        return None",
+          "replace": "    ) -\u003e _ValueT_co | None:\n        if value is not None:\n            return value  # type: ignore[return-value]\n        return None"
+        },
+        {
+          "id": "s6/m2",
+          "span": {
+            "Start": 1090,
+            "End": 1091
+          },
+          "search": "        self.exists = exists\n        self.file_okay = file_okay",
+          "replace": "        self.exists = False\n        self.file_okay = file_okay"
+        },
+        {
+          "id": "s6/m3",
+          "span": {
+            "Start": 1093,
+            "End": 1095
+          },
+          "search": "        self.readable = readable\n        self.writable = writable\n        self.executable = executable",
+          "replace": "        self.readable = False\n        self.writable = writable\n        self.executable = executable"
+        },
+        {
+          "id": "s6/m4",
+          "span": {
+            "Start": 773,
+            "End": 777
+          },
+          "search": "        super().__init__(\n            min=min, max=max, min_open=min_open, max_open=max_open, clamp=clamp\n        )\n\n        if (min_open or max_open) and clamp:",
+          "replace": "        super().__init__(\n            min=min, max=max, min_open=False, max_open=False, clamp=clamp\n        )\n\n        if (min_open or max_open) and clamp:"
+        },
+        {
+          "id": "s6/m5",
+          "span": {
+            "Start": 1091,
+            "End": 1093
+          },
+          "search": "        self.file_okay = file_okay\n        self.dir_okay = dir_okay\n        self.readable = readable",
+          "replace": "        self.file_okay = file_okay\n        self.dir_okay = True\n        self.readable = readable"
+        },
+        {
+          "id": "s7/m1",
+          "span": {
+            "Start": 274,
+            "End": 279
+          },
+          "search": "                try:\n                    message = str(value)\n                except UnicodeError:\n                    message = t.cast(\"bytes\", value).decode(\"utf-8\", \"replace\")\n\n            self.fail(message, param, ctx)",
+          "replace": "                try:\n                    message = str(value)\n                except UnicodeError:\n                    message = t.cast(\"bytes\", value).decode(\"utf-8\", \"replace\")\n\n            return t.cast(\"_ValueT_co\", value)"
+        },
+        {
+          "id": "s7/m2",
+          "span": {
+            "Start": 1122,
+            "End": 1123
+          },
+          "search": "        if path_type is not None and not isinstance(value, path_type):\n            if path_type is str:",
+          "replace": "        if path_type is not None and isinstance(value, path_type):\n            if path_type is str:"
+        },
+        {
+          "id": "s7/m3",
+          "span": {
+            "Start": 403,
+            "End": 406
+          },
+          "search": "        if not self.case_sensitive:\n            normed_value = normed_value.casefold()\n\n        return normed_value",
+          "replace": "        if not self.case_sensitive:\n            normed_value = normed_value.casefold()\n\n        return normed_value[:1]"
+        },
+        {
+          "id": "s7/m4",
+          "span": {
+            "Start": 360,
+            "End": 361
+          },
+          "search": "        self.choices = tuple(choices)\n        self.case_sensitive = case_sensitive",
+          "replace": "        self.choices = tuple(choices)\n        self.case_sensitive = False"
+        },
+        {
+          "id": "s7/m5",
+          "span": {
+            "Start": 1257,
+            "End": 1258
+          },
+          "search": "    def arity(self) -\u003e int:  # type: ignore[override]\n        return len(self.types)",
+          "replace": "    def arity(self) -\u003e int:  # type: ignore[override]\n        return len(self.types) - 1"
+        }
+      ]
+    }
+  }
+}
